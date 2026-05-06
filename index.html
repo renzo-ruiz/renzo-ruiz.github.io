@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renzo Taladtad | Computer Engineer</title>
+  <meta name="description" content="Portfolio of Renzo Taladtad – BS Computer Engineering student at SLSU, DOST-SEI Scholar, ML & Embedded Systems enthusiast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #070d1f;
+      color: #e2e8f0;
+      background-image:
+        linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #070d1f; }
+    ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 3px; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes floatRing { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+
+    .fadeup { animation: fadeUp 0.65s ease forwards; }
+    .fadeup-1 { animation: fadeUp 0.65s 0.1s ease both; }
+    .fadeup-2 { animation: fadeUp 0.65s 0.2s ease both; }
+    .fadeup-3 { animation: fadeUp 0.65s 0.35s ease both; }
+    .fadeup-4 { animation: fadeUp 0.65s 0.5s ease both; }
+
+    /* ===== UTILITIES ===== */
+    .mono { font-family: 'Share Tech Mono', monospace; }
+    .container { max-width: 1060px; margin: 0 auto; }
+    section { padding: 90px 2rem; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,13,31,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #1e3a5f;
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px;
+    }
+    .nav-logo { font-family: 'Share Tech Mono', monospace; color: #38bdf8; font-size: 16px; letter-spacing: 3px; }
+    .nav-links { display: flex; gap: 1.4rem; }
+    .nav-btn {
+      background: none; border: none; cursor: pointer;
+      color: #94a3b8;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 4px 0; border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active { color: #38bdf8; border-bottom-color: #38bdf8; }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden; padding-top: 80px;
+    }
+    .hero-ring {
+      position: absolute; border-radius: 50%; border: 1px solid #1e3a5f;
+      animation: floatRing 6s ease-in-out infinite;
+    }
+    .hero-tag { font-family: 'Share Tech Mono', monospace; color: #38bdf8; letter-spacing: 4px; font-size: 12px; margin-bottom: 14px; }
+    .hero-name { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 700; line-height: 1.1; margin-bottom: 12px; }
+    .hero-typewriter {
+      font-family: 'Share Tech Mono', monospace; color: #f97316;
+      font-size: clamp(0.95rem, 2vw, 1.35rem);
+      height: 44px; display: flex; align-items: center; margin-bottom: 22px;
+    }
+    .cursor { border-right: 2px solid #f97316; margin-left: 2px; animation: blink 1s step-end infinite; }
+    .hero-sub { color: #94a3b8; font-size: 1.02rem; max-width: 540px; line-height: 1.78; margin-bottom: 34px; }
+    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: #38bdf8; color: #070d1f; border: none; padding: 11px 26px;
+      font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 2px;
+      cursor: pointer; font-weight: 700; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.82; }
+    .btn-outline {
+      background: transparent; color: #38bdf8; border: 1px solid #38bdf8;
+      padding: 11px 26px; font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 2px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: #38bdf8; color: #070d1f; }
+
+    /* ===== SECTION HEADER ===== */
+    .sec-label { font-family: 'Share Tech Mono', monospace; color: #38bdf8; font-size: 12px; letter-spacing: 4px; opacity: 0.55; }
+    .sec-title { font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 700; margin-top: 6px; }
+    .sec-line { width: 44px; height: 3px; background: #38bdf8; margin-top: 10px; }
+
+    /* ===== ABOUT ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 44px; align-items: start; }
+    .about-text p { color: #94a3b8; line-height: 1.82; margin-bottom: 14px; font-size: 15px; }
+    .about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .about-card { background: #0d1630; border: 1px solid #1e3a5f; padding: 18px; transition: border-color 0.2s; }
+    .about-card:hover { border-color: #38bdf8; }
+    .about-card-label { font-family: 'Share Tech Mono', monospace; color: #38bdf8; font-size: 10px; letter-spacing: 2px; margin-bottom: 7px; }
+    .about-card-val { color: #e2e8f0; font-size: 13.5px; font-weight: 500; }
+
+    /* ===== SKILLS ===== */
+    #skills { background: linear-gradient(180deg, #070d1f, #0d1630 50%, #070d1f); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; margin-top: 44px; }
+    .skill-card { background: #0d1630; border: 1px solid #1e3a5f; padding: 22px; transition: border-color 0.2s; }
+    .skill-card:hover { border-color: #38bdf8; }
+    .skill-cat { font-family: 'Share Tech Mono', monospace; color: #f97316; font-size: 11px; letter-spacing: 2px; margin-bottom: 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-tag { background: #111d3c; border: 1px solid #1e3a5f; color: #e2e8f0; padding: 4px 11px; font-family: 'Share Tech Mono', monospace; font-size: 12px; }
+
+    /* ===== PROJECTS ===== */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; margin-top: 44px; }
+    .proj-card { background: #0d1630; border: 1px solid #1e3a5f; padding: 22px; transition: all 0.2s; cursor: default; }
+    .proj-card:hover { background: #111d3c; border-color: #38bdf8; }
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 11px; }
+    .proj-icon { font-size: 26px; }
+    .proj-badge { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 1.5px; padding: 2px 8px; border: 1px solid currentColor; }
+    .proj-title { font-size: 17px; font-weight: 600; margin-bottom: 9px; }
+    .proj-desc { color: #94a3b8; font-size: 13.5px; line-height: 1.65; margin-bottom: 14px; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .proj-tag { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #38bdf8; background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.2); padding: 2px 8px; }
+
+    /* ===== EDUCATION ===== */
+    #education { background: linear-gradient(180deg, #070d1f, #0d1630 50%, #070d1f); }
+    .edu-item { display: flex; gap: 28px; margin-bottom: 38px; }
+    .edu-period { width: 110px; flex-shrink: 0; font-family: 'Share Tech Mono', monospace; font-size: 11.5px; letter-spacing: 0.5px; padding-top: 3px; }
+    .edu-body { flex: 1; border-left: 2px solid; padding-left: 22px; padding-bottom: 8px; }
+    .edu-title { font-size: 17px; font-weight: 600; margin-bottom: 5px; }
+    .edu-org { font-family: 'Share Tech Mono', monospace; font-size: 13px; margin-bottom: 6px; }
+    .edu-loc { color: #94a3b8; font-size: 12.5px; margin-bottom: 7px; }
+    .edu-detail { color: #94a3b8; font-size: 13.5px; line-height: 1.65; }
+
+    /* ===== CONTACT ===== */
+    .contact-sub { color: #94a3b8; font-size: 1.05rem; max-width: 480px; margin: 0 auto; line-height: 1.7; text-align: center; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+    .contact-card { background: #0d1630; border: 1px solid #1e3a5f; padding: 16px 26px; text-decoration: none; transition: border-color 0.2s; min-width: 190px; display: block; }
+    .contact-card:hover { border-color: #38bdf8; }
+    .contact-card-label { font-family: 'Share Tech Mono', monospace; color: #38bdf8; font-size: 10px; letter-spacing: 2px; margin-bottom: 6px; }
+    .contact-card-val { color: #e2e8f0; font-size: 14px; }
+
+    /* ===== FOOTER ===== */
+    footer { border-top: 1px solid #1e3a5f; padding: 22px 2rem; text-align: center; }
+    footer span { font-family: 'Share Tech Mono', monospace; color: #475569; font-size: 11px; letter-spacing: 2px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links .nav-btn:nth-child(n+5) { display: none; }
+      .edu-item { flex-direction: column; gap: 8px; }
+      .edu-period { width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">&lt;RENZO T. /&gt;</span>
+    <div class="nav-links">
+      <button class="nav-btn active" data-target="home">Home</button>
+      <button class="nav-btn" data-target="about">About</button>
+      <button class="nav-btn" data-target="skills">Skills</button>
+      <button class="nav-btn" data-target="projects">Projects</button>
+      <button class="nav-btn" data-target="education">Education</button>
+      <button class="nav-btn" data-target="contact">Contact</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-ring" style="width:340px;height:340px;top:12%;right:8%;opacity:.22;animation-duration:7s;"></div>
+  <div class="hero-ring" style="width:220px;height:220px;top:18%;right:13%;opacity:.15;animation-duration:9s;animation-delay:-3s;"></div>
+  <div class="hero-ring" style="width:120px;height:120px;bottom:18%;left:4%;opacity:.12;animation-duration:11s;animation-delay:-5s;"></div>
+
+  <div class="container">
+    <p class="hero-tag fadeup">// HELLO, WORLD</p>
+    <h1 class="hero-name fadeup-1">
+      I'm <span style="color:#38bdf8">Renzo</span><br>Taladtad
+    </h1>
+    <div class="hero-typewriter fadeup-2">
+      &gt;&nbsp;<span id="typewriter"></span><span class="cursor">&nbsp;</span>
+    </div>
+    <p class="hero-sub fadeup-3">
+      BS Computer Engineering student at <span style="color:#e2e8f0">SLSU</span>, DOST-SEI Scholar.
+      Passionate about embedded systems, machine learning, and building software that creates real-world impact in Filipino communities.
+    </p>
+    <div class="btn-row fadeup-4">
+      <button class="btn-primary" onclick="scrollToSection('projects')">VIEW PROJECTS</button>
+      <button class="btn-outline" onclick="scrollToSection('contact')">CONTACT ME</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="sec-label">01 //</p>
+    <h2 class="sec-title">About Me</h2>
+    <div class="sec-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a third-year Computer Engineering student at
+          <span style="color:#e2e8f0">Southern Luzon State University</span>,
+          currently on a <span style="color:#38bdf8">DOST-SEI scholarship</span>.
+        </p>
+        <p>
+          My interests span embedded systems (Raspberry Pi, ESP32), machine learning, and
+          full-stack development. I love building projects that solve real problems —
+          especially within the context of Filipino communities.
+        </p>
+        <p>
+          Incoming OJT intern at the
+          <span style="color:#f97316">Department of Information and Communications Technology (DICT)</span>,
+          May–July 2026.
+        </p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-label">UNIVERSITY</div>
+          <div class="about-card-val">SLSU – Main Campus</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">PROGRAM</div>
+          <div class="about-card-val">BS Computer Eng.</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">YEAR LEVEL</div>
+          <div class="about-card-val">3rd Year</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">SCHOLARSHIP</div>
+          <div class="about-card-val">DOST-SEI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="sec-label">02 //</p>
+    <h2 class="sec-title">Skills</h2>
+    <div class="sec-line"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-cat">PROGRAMMING</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">Java</span>
+          <span class="skill-tag">C/C++</span><span class="skill-tag">PHP</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">WEB & FRAMEWORKS</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML/CSS</span><span class="skill-tag">React</span>
+          <span class="skill-tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">HARDWARE & EMBEDDED</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Raspberry Pi</span><span class="skill-tag">ESP32</span>
+          <span class="skill-tag">Arduino</span><span class="skill-tag">emu8086</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">NETWORKING</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Cisco Packet Tracer</span><span class="skill-tag">VLAN</span>
+          <span class="skill-tag">Subnetting</span><span class="skill-tag">TCP/IP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">DATA & ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">scikit-learn</span><span class="skill-tag">TFLite</span>
+          <span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">MICROSOFT OFFICE</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MS Word</span><span class="skill-tag">MS Excel</span>
+          <span class="skill-tag">MS PowerPoint</span><span class="skill-tag">MS Teams</span>
+          <span class="skill-tag">MS Outlook</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">DESIGN & MEDIA</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Canva</span><span class="skill-tag">Video Editing</span>
+          <span class="skill-tag">CapCut</span><span class="skill-tag">Graphic Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">SERVICES</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Virtual Assistant</span><span class="skill-tag">Online Tutoring</span>
+          <span class="skill-tag">Data Entry</span><span class="skill-tag">Technical Support</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">TOOLS & PLATFORMS</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span><span class="skill-tag">VS Code</span>
+          <span class="skill-tag">IntelliJ IDEA</span><span class="skill-tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="sec-label">03 //</p>
+    <h2 class="sec-title">Projects</h2>
+    <div class="sec-line"></div>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-icon">💪</span>
+          <span class="proj-badge" style="color:#4ade80">COMPLETED</span>
+        </div>
+        <div class="proj-title">AthletiLog</div>
+        <div class="proj-desc">A Java Swing desktop fitness tracking app using MVC architecture, with athlete profiles, session recording, and persistent data storage.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Java</span><span class="proj-tag">Swing</span>
+          <span class="proj-tag">MVC</span><span class="proj-tag">OOP</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="sec-label">04 //</p>
+    <h2 class="sec-title">Education & Experience</h2>
+    <div class="sec-line"></div>
+    <div style="margin-top:44px;">
+
+      <div class="edu-item">
+        <div class="edu-period" style="color:#38bdf8">2022 –<br>Present</div>
+        <div class="edu-body" style="border-color:#38bdf8">
+          <div class="edu-title">BS Computer Engineering</div>
+          <div class="edu-org" style="color:#38bdf8">Southern Luzon State University</div>
+          <div class="edu-loc">Lucban, Quezon, Philippines</div>
+          <div class="edu-detail">DOST-SEI Scholar · Relevant coursework: Machine Learning, Computer Networks & Security, Embedded Systems, Software Design, Engineering Economics</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-period" style="color:#f97316">May –<br>Jul 2026</div>
+        <div class="edu-body" style="border-color:#f97316">
+          <div class="edu-title">OJT Intern</div>
+          <div class="edu-org" style="color:#f97316">Dept. of Information and Communications Technology (DICT)</div>
+          <div class="edu-loc">Philippines</div>
+          <div class="edu-detail">240-hour internship focused on ICT applications and government digital services.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="sec-label">05 //</p>
+    <h2 class="sec-title">Contact</h2>
+    <div class="sec-line"></div>
+    <div style="margin-top:44px;text-align:center;">
+      <p class="contact-sub">
+        Open to internship opportunities, collaborations, and project discussions.
+        Let's build something great together.
+      </p>
+      <div class="contact-links">
+        <a class="contact-card" href="mailto:renzotaladz25@gmail.com">
+          <div class="contact-card-label">EMAIL</div>
+          <div class="contact-card-val">renzotaladz25@gmail.com</div>
+        </a>
+        <a class="contact-card" href="https://github.com/frenchtofu" target="_blank" rel="noopener">
+          <div class="contact-card-label">GITHUB</div>
+          <div class="contact-card-val">github.com/frenchtofu</div>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/renzo-ruiz-taladtad-8961b839a/" target="_blank" rel="noopener">
+          <div class="contact-card-label">LINKEDIN</div>
+          <div class="contact-card-val">Renzo Ruiz Taladtad</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 RENZO TALADTAD — BUILT WITH HTML · CSS · JS — HOSTED ON GITHUB PAGES</span>
+</footer>
+
+<script>
+  /* ===== TYPEWRITER ===== */
+  const ROLES = ["Computer Engineer", "ML Enthusiast", "Embedded Systems Developer", "Full-Stack Developer"];
+  let rIdx = 0, displayed = "", isDeleting = false;
+
+  function typeLoop() {
+    const role = ROLES[rIdx];
+    const el = document.getElementById("typewriter");
+    if (!el) return;
+    if (!isDeleting) {
+      if (displayed.length < role.length) {
+        displayed = role.slice(0, displayed.length + 1);
+        el.textContent = displayed;
+        setTimeout(typeLoop, 85);
+      } else {
+        setTimeout(() => { isDeleting = true; typeLoop(); }, 2200);
+      }
+    } else {
+      if (displayed.length > 0) {
+        displayed = displayed.slice(0, -1);
+        el.textContent = displayed;
+        setTimeout(typeLoop, 42);
+      } else {
+        isDeleting = false;
+        rIdx = (rIdx + 1) % ROLES.length;
+        setTimeout(typeLoop, 300);
+      }
+    }
+  }
+  typeLoop();
+
+  /* ===== SMOOTH SCROLL + ACTIVE NAV ===== */
+  function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      scrollToSection(btn.dataset.target);
+    });
+  });
+
+  const SECTION_IDS = ['home','about','skills','projects','education','contact'];
+  window.addEventListener('scroll', () => {
+    let current = 'home';
+    SECTION_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 130) current = id;
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === current);
+    });
+  });
+
+  /* ===== INTERSECTION OBSERVER (scroll-reveal) ===== */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.skill-card, .proj-card, .about-card, .edu-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
